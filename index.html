@@ -175,7 +175,7 @@
                 <button onclick="filterKategori('Mix Drink')" class="kat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600">🧋 Mix Drink</button>
                 <button onclick="filterKategori('Snack')" class="kat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600">🍟 Snack</button>
                 <button onclick="filterKategori('Heavy Food')" class="kat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600">🍜 Heavy Food</button>
-                <button onclick="filterKategori('Minuman Kulkas')" class="kat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600">☕ Minuman Kulkas</button>
+                <button onclick="filterKategori('Minuman Kulkas')" class="kat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600">🧊 Minuman Kulkas</button>
               </div>
               <input type="text" id="kasir-search" oninput="renderKasirGrid()" placeholder="Cari kopi, minuman, makanan, atau snack..." class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-orange-500">
             </div>
@@ -471,7 +471,7 @@
           <div>
             <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Kategori</label>
             <select id="menu-kategori" class="w-full p-2.5 border rounded-xl">
-              <option value="Coffee">Coffee</option><option value="Non Coffee">Non Coffee</option><option value="Mix Drink">Mix Drink</option><option value="Snack">Snack</option><option value="Heavy Food">Heavy Food</option>
+              <option value="Coffee">Coffee</option><option value="Non Coffee">Non Coffee</option><option value="Mix Drink">Mix Drink</option><option value="Snack">Snack</option><option value="Heavy Food">Heavy Food</option><option value="Minuman Kulkas">Minuman Kulkas</option>
             </select>
           </div>
         </div>
@@ -957,14 +957,14 @@
       pendingCustomProduct = product;
       const category = String(product.Kategori || '').toLowerCase();
       const name = String(product.Nama_Barang || '');
-      const isDrink = ['coffee', 'non coffee', 'mix drink'].includes(category);
+      const isDrink = ['coffee', 'non coffee', 'mix drink', 'minuman kulkas'].includes(category);
       const isFood = ['heavy food', 'snack'].includes(category);
       const hasVariant = /\((hot|cold)\)/i.test(name);
       document.getElementById('custom-item-title').innerText = name.replace(/\s*\((hot|cold)\)/i, '');
       document.getElementById('custom-variant-wrap').classList.toggle('hidden', !hasVariant);
       document.getElementById('custom-spice-wrap').classList.toggle('hidden', !isFood);
       document.getElementById('custom-note').value = '';
-      const addonNames = isDrink ? ['Extra susu','Extra keju','Extra topping'] : (isFood ? ['Extra telur','Extra nasi','Extra keju','Extra saus'] : ['Extra saus','Extra keju']);
+      const addonNames = category === 'minuman kulkas' ? [] : isDrink ? ['Extra susu','Extra keju','Extra topping'] : (isFood ? ['Extra telur','Extra nasi','Extra keju','Extra saus'] : ['Extra saus','Extra keju']);
       document.getElementById('custom-addons').innerHTML = addonNames.map((n,i) => `<label class="border rounded-xl p-2.5 text-xs flex items-center gap-2"><input type="checkbox" class="custom-addon" value="${n}" onchange="updateCustomPrice()"><span>${n}<small class="block text-slate-400">${formatRp(ADDON_PRICES[n] || 0)}</small></span></label>`).join('');
       const initialVariant = /\(cold\)/i.test(name) ? 'Cold' : 'Hot';
       document.querySelectorAll('input[name="custom-variant"]').forEach(r => { r.checked = r.value === initialVariant; r.onchange = updateCustomPrice; });
